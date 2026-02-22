@@ -19,7 +19,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzcxNTE4MzkxLCJleHAiOjE3NzE2MDQ3OTF9.ZQxGiyGE-u1MiCmLVYFGNerwXGpmUUo6PLkl25mu-lI",
+                  "value": "{{admin_token}}",
                   "type": "string"
                 }
               ]
@@ -28,7 +28,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"status\": \"INACTIVE\"\r\n}\r\n",
+              "raw": "{\r\n  \"status\": \"ACTIVE\"\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -57,7 +57,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzcxNTE4MzkxLCJleHAiOjE3NzE2MDQ3OTF9.ZQxGiyGE-u1MiCmLVYFGNerwXGpmUUo6PLkl25mu-lI",
+                  "value": "{{admin_token}}",
                   "type": "string"
                 }
               ]
@@ -84,7 +84,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzcxNTE4MzkxLCJleHAiOjE3NzE2MDQ3OTF9.ZQxGiyGE-u1MiCmLVYFGNerwXGpmUUo6PLkl25mu-lI",
+                  "value": "{{admin_token}}",
                   "type": "string"
                 }
               ]
@@ -113,23 +113,23 @@
           "response": []
         },
         {
-          "name": "Register New User Copy",
+          "name": "Update User Profile",
           "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzcxNTE4MzkxLCJleHAiOjE3NzE2MDQ3OTF9.ZQxGiyGE-u1MiCmLVYFGNerwXGpmUUo6PLkl25mu-lI",
+                  "value": "{{admin_token}}",
                   "type": "string"
                 }
               ]
             },
-            "method": "POST",
+            "method": "PUT",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"name\": \"\",\r\n  \"email\": \"wrong\",\r\n  \"password\": \"12\",\r\n  \"role\": \"MANAGER\"\r\n}\r\n",
+              "raw": "{\r\n  \"name\": \"User Updated\",\r\n  \"email\": \"user@gmail.com\",\r\n  \"password\": \"12\",\r\n  \"role\": \"USER\"\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -137,12 +137,13 @@
               }
             },
             "url": {
-              "raw": "{{api_url}}/users",
+              "raw": "{{api_url}}/users/{{user_id}}",
               "host": [
                 "{{api_url}}"
               ],
               "path": [
-                "users"
+                "users",
+                "{{user_id}}"
               ]
             }
           },
@@ -182,11 +183,53 @@
           }
         },
         "url": {
-          "raw": "{{api_url}}/login",
+          "raw": "{{api_url}}/auth/login",
           "host": [
             "{{api_url}}"
           ],
           "path": [
+            "auth",
+            "login"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": null,
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": null,
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login(Admin)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"admin@gmail.com\",\r\n  \"password\": \"admin123\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{api_url}}/auth/login",
+          "host": [
+            "{{api_url}}"
+          ],
+          "path": [
+            "auth",
             "login"
           ],
           "query": [
@@ -215,7 +258,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IlVTRVIiLCJpYXQiOjE3NzE1MTc0OTMsImV4cCI6MTc3MTYwMzg5M30.RMhipzyl5HUxzsGgwFAv8chrjzihfTNLfZ_e9goZZl0",
+              "value": "{{user_token}}",
               "type": "string"
             }
           ]
@@ -223,11 +266,12 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{api_url}}/profile",
+          "raw": "{{api_url}}/users/profile",
           "host": [
             "{{api_url}}"
           ],
           "path": [
+            "users",
             "profile"
           ]
         }
@@ -242,7 +286,7 @@
           "bearer": [
             {
               "key": "token",
-              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IlVTRVIiLCJpYXQiOjE3NzE1MTc0OTMsImV4cCI6MTc3MTYwMzg5M30.RMhipzyl5HUxzsGgwFAv8chrjzihfTNLfZ_e9goZZl0",
+              "value": "{{user_token}}",
               "type": "string"
             }
           ]
@@ -259,11 +303,12 @@
           }
         },
         "url": {
-          "raw": "{{api_url}}/profile",
+          "raw": "{{api_url}}/users/profile",
           "host": [
             "{{api_url}}"
           ],
           "path": [
+            "users",
             "profile"
           ]
         }
